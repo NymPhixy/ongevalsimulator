@@ -1,64 +1,90 @@
-#bfc9cf" rotation="0 0 0"></a-box> <!-- curb left -->
-<a-box position="2 0.06 -10" width="8" depth="0.3" height="0.12" color="#bfc9cf" rotation="0 0 0"></a-box> <!-- curb right -->
-<a-plane rotation="-90 0 0" width="40" height="40" color="#7ec850" position="0 0 -18"></a-plane> <!-- grass background -->
-<a-entity position="0 0.01 -1">
-<a-text value="STOP" color="white" align="center" position="0 0.1 0" scale="2 2 2"></a-text> <!-- road marking -->
-</a-entity>
+# Unigarant Quiz Prototype — Mobile testing
 
-Make sure to replace `path/to/road_texture.jpg` and `path/to/sidewalk_texture.jpg` with the actual paths to your texture images. You can find free textures online or create your own to enhance the visual appeal of your simulation.
+Korte instructies om deze HTML/CSS/JS-mockup als mobiele prototype te testen of te installeren.
 
-# Ongeval Simulatie — Installatie
+1. Lokale server met Node (aanbevolen — geen Python nodig)
 
-Korte stappen om het project lokaal te draaien (Windows).
+Open PowerShell in de projectmap en run:
 
-Vereisten
+```powershell
+cd "C:\Users\ruben\OneDrive - Hanze\Hanze\Jaar 2\P1\TMS\Prototype"
+npm install
+npm run dev
+```
 
-- Node.js (LTS) en npm geïnstalleerd (controle: `node -v` en `npm -v`).
+De site wordt dan geserveerd op poort 8000. Zoek je PC's LAN-IP met `ipconfig` en open op je telefoon:
+`http://<JE_PC_IP>:8000`
 
-Installatie
+2. Public hosting (aanbevolen voor demo)
 
-1. Open PowerShell en ga naar de gewenste map:
-   cd /d d:\aframe-ongeval-simulatie
+- GitHub Pages: push deze map naar een repo en activeer Pages op de `main` branch (of gebruik `/docs`).
+- Netlify / Vercel: drag & drop of koppel je Git-repo. Beide geven direct een publieke URL.
 
-2. Installeer dependencies:
-   npm install
+3. Installeren als app (PWA)
 
-Development server starten
+- De prototype heeft een `manifest.json` en een minimale service worker.
+- Bij moderne browsers verschijnt de install prompt (of klik op 'Download de app' knop als de prompt is opgeslagen).
 
-- Start dev-server:
-  npm run dev
+4. Test checklist
 
-- Open in browser:
-  start http://localhost:5173
+- Controleer op echte telefoon: layout, touch targets, performance.
+- Test in Chrome DevTools (Device toolbar) voor snelle iteraties.
+- Maak screenshots van problemen en noteer fixes.
 
-Alternatief (indien geen dev-script)
+5. Opmerkingen
 
-- Gebruik een eenvoudige static server:
-  npx http-server ./public -p 5173
-  start http://localhost:5173
+- Voor een volledige offline PWA kun je caching toevoegen in `service-worker.js`.
+- Voeg echte icon-bestanden toe in `icons/` (192/512) voor nette installatie-icoontjes.
 
-Gebruiksaanwijzing
+# Verzekerd op reis — Prototype web showcase
 
-- Na laden: klik op "Start" in de overlay om het scenario te starten.
-- Gebruik WASD of je VR-controller/teleport om naar het slachtoffer te lopen.
-- Gebruik de Reset-knop om opnieuw te beginnen.
+Deze statische demo toont een iPhone-mockup waarin je een korte prototype-ervaring kunt doorlopen: de campagne "De Rustige Reis" met een korte quiz en resultaatpagina.
 
-Assets
+Wat is nieuw
 
-- Voeg extra afbeeldingen/textures toe in `public/assets` en pas paden in `public/index.html` aan.
+- Meerdere schermen in de app-mockup: Home, Quiz (3 vragen) en Resultaat.
+- Eenvoudige SPA-navigatie (knoppen) en quizlogica met resultaatprofielen.
+- ANWB-geel accentkleur en knoppen om interacties te testen.
 
-Troubleshooting
+Bestanden
 
-- Als `npm install` faalt: verwijder `node_modules` en `package-lock.json`, run `npm install` opnieuw.
-- Poort in gebruik? Kies een andere poort in het http-server commando of stop het proces dat de poort gebruikt.
-- Als de pagina niet ververst: refresh browser of stop en herstart de dev-server (Ctrl+C).
+- `index.html` — pagina met iPhone mockup en alle schermen
+- `styles.css` — stijlen voor iPhone, schermen en quiz UI
+- `script.js` — navigatie en quizlogica (rendering, scoring, result)
 
-Build (optioneel)
+Hoe te gebruiken
 
-- Als er een build-script aanwezig is, gebruik:
-  npm run build
-  Controleer `package.json` voor beschikbare scripts.
+1. Open de map in Verkenner en dubbelklik `index.html` (snelle preview), of start lokaal met npm:
 
-Contact
+```powershell
+npm install
+npm run dev
+# open op de PC: http://localhost:8000
+```
 
-- Bij vragen: open een issue in je repository of plak hier de foutmelding uit de terminal.
+2. In de mockup: klik op "Start de quiz" om te beginnen. Beantwoord de vragen per hoofdstuk en bekijk je profielresultaat.
+
+Wat kun je verder doen
+
+- Koppelen van het resultaat naar een Unigarant-aanbieding of TestFlight-link.
+- Uitbreiden met meer vragen, animaties, of swipe-navigatie.
+- Hosten op GitHub Pages voor gemakkelijk delen.
+
+Wil je dat ik de quiz uitbreid met 6–8 vragen, toevoeging van animaties of exporteerbare deelkaarten (afbeelding/og-image)? Laat het weten.
+
+Toegankelijkheids- en interactie-updates
+
+- Keyboard & screen reader support: keuzes zijn nu tabbable en reageren op Enter/Space; pijltjestoetsen verplaatsen focus tussen keuzes.
+- ARIA live region: voortgang en vraagteksten worden aangekondigd voor screen reader-gebruikers.
+- Modalen: traps focus en kunnen gesloten worden met de Escape-toets.
+- Visual feedback: focus outlines en pressed/active states toegevoegd; reduced-motion wordt gerespecteerd.
+- Chapters: voltooide hoofdstukken worden visueel gemarkeerd; de status (Vergrendeld/Ontgrendeld/Voltooid) wordt bewaard in localStorage.
+- Lange vragen detectie: hoofdstukken met vragen langer dan 80 tekens krijgen een badge in het hoofdstukkenoverzicht zodat je ze kunt inkorten voor mobiel.
+
+Testen
+
+1. Start de lokale server en open de site op een telefoon.
+2. Test navigatie met toetsenbord: tab → kies antwoord met Enter of Space. Gebruik pijltjestoetsen om tussen antwoorden te springen.
+3. Luister of de vraagtekst en voortgang aankondigingen verschijnen (screen reader of browser met ontwikkelaarstools voor a11y).
+
+Vragen of wil je dat ik automatisch lange vragen inkort (met een 'meer' link) in plaats van alleen te markeren? Reageer met ja/nee.

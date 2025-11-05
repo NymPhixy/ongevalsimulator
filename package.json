@@ -1,18 +1,13 @@
 {
-  "name": "aframe-ongeval-simulatie",
+  "name": "unigarant-quiz-prototype",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
+  "description": "Static prototype for the 'De Rustige Reis' quiz (mobile mockup)",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview --port 5173",
-    "start": "http-server . -p 8080"
+    "dev": "http-server -c-1 -p 8000"
   },
   "devDependencies": {
-    "vite": "^5.0.0"
+    "http-server": "^14.1.1"
   },
-  "dependencies": {
-    "aframe": "^1.7.1"
-  }
+  "author": "",
+  "license": "MIT"
 }
